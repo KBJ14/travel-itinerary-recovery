@@ -1,0 +1,2 @@
+# The image copies no project files; keep the build context small and free of secrets.
+*

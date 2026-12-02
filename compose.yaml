@@ -1,0 +1,17 @@
+services:
+  dev:
+    build:
+      context: .
+      args:
+        # Match the WSL user so files written to the bind mount are not root-owned.
+        # Defaults to 1000; if `id -u`/`id -g` differ, run `export UID; export GID=$(id -g)`
+        # before building, or set UID/GID in a .env file.
+        USER_UID: ${UID:-1000}
+        USER_GID: ${GID:-1000}
+    init: true
+    working_dir: /workspace
+    volumes:
+      # Repository root only. Do not mount host credentials, API keys,
+      # ~/.claude, ~/.codex, ~/.ssh or other personal config here.
+      - .:/workspace
+    command: ["sleep", "infinity"]

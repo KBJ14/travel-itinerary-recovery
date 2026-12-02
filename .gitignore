@@ -1,0 +1,9 @@
+# uv virtual environment (created inside the dev container on the bind mount)
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Local secrets
+.env

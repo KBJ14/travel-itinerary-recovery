@@ -1,0 +1,9 @@
+[project]
+name = "travel-itinerary-recovery"
+version = "0.1.0"
+description = "Revise a travel itinerary when a disruption makes part of it impractical."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "langgraph>=1.0",
+]
